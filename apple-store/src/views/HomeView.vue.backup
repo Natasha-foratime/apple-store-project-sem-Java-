@@ -1,0 +1,6 @@
+<template>
+  <main>
+    <h1>Apple Store</h1>
+    <p>Главная страница магазина</p>
+  </main>
+</template>

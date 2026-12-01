@@ -1,0 +1,289 @@
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const menuOpen = ref(false)
+const searchQuery = ref('')
+
+const closeMenu = () => {
+  menuOpen.value = false
+}
+
+const searchProducts = () => {
+  router.push({
+    path: '/catalog',
+    query: searchQuery.value.trim()
+      ? { search: searchQuery.value.trim() }
+      : {},
+  })
+
+  closeMenu()
+}
+</script>
+
+<template>
+  <header class="header">
+    <div class="header__container">
+      <!-- Логотип -->
+      <router-link to="/" class="logo" @click="closeMenu">
+        <span class="logo__symbol">7</span>
+        <span class="logo__text">cyber</span>
+      </router-link>
+
+      <!-- Поиск -->
+      <div class="header__search">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search"
+          aria-label="Поиск товаров"
+          @keydown.enter="searchProducts"
+        />
+      </div>
+
+      <!-- Иконки -->
+      <nav class="header__actions">
+        <router-link
+          to="/favorites"
+          class="header__icon"
+          aria-label="Избранное"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.7c0 4.2-8.8 10.3-8.8 10.3S3.2 12.9 3.2 8.7A4.2 4.2 0 0 1 12 6.6a4.2 4.2 0 0 1 8.8 2.1Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </router-link>
+
+        <router-link
+          to="/cart"
+          class="header__icon"
+          aria-label="Корзина"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M2.5 3.5h2l2.4 12.1a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6l1.4-8.1H5.4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="9" cy="20" r="1.2" fill="currentColor"/>
+            <circle cx="18" cy="20" r="1.2" fill="currentColor"/>
+          </svg>
+        </router-link>
+      </nav>
+
+      <!-- Кнопка мобильного меню -->
+      <button
+        class="header__menu-button"
+        type="button"
+        aria-label="Открыть меню"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Мобильное меню -->
+    <nav v-if="menuOpen" class="mobile-menu">
+      <router-link to="/catalog" @click="closeMenu">
+        Каталог
+      </router-link>
+
+      <router-link to="/favorites" @click="closeMenu">
+        Избранное
+      </router-link>
+
+      <router-link to="/cart" @click="closeMenu">
+        Корзина
+      </router-link>
+    </nav>
+  </header>
+</template>
+
+<style scoped>
+.header {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 180px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.logo__symbol {
+  font-size: 37px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  transform: skew(-10deg);
+}
+
+.logo__text {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header__search {
+  display: flex;
+  align-items: center;
+  width: 370px;
+  height: 56px;
+  padding: 0 18px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.header__search svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: #999999;
+}
+
+.header__search input {
+  width: 100%;
+  margin-left: 12px;
+  color: #171717;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.header__search input::placeholder {
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 180px;
+  justify-content: flex-end;
+}
+
+.header__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  transition: color 0.2s ease;
+}
+
+.header__icon:hover {
+  color: #777777;
+}
+
+.header__icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.header__menu-button {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.header__menu-button span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: #111111;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .header__container {
+    min-height: 76px;
+    padding: 0 20px;
+  }
+
+  .logo {
+    min-width: 0;
+  }
+
+  .logo__symbol {
+    font-size: 33px;
+  }
+
+  .logo__text {
+    font-size: 21px;
+  }
+
+  .header__search,
+  .header__actions {
+    display: none;
+  }
+
+  .header__menu-button {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: #ffffff;
+    border-top: 1px solid #eeeeee;
+  }
+
+  .mobile-menu a {
+    padding: 13px 0;
+    color: #171717;
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+}
+</style>
